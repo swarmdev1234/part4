@@ -1,0 +1,39 @@
+services:
+  bff:
+    build:
+      context: .
+      dockerfile: apps/bff/Dockerfile
+    container_name: swarmdev-bff
+    ports:
+      - "3004:3004"
+    environment:
+      NODE_ENV: ${NODE_ENV:-development}
+      PORT: 3004
+      HOST: 0.0.0.0
+      WEB_ORIGIN: ${WEB_ORIGIN:-http://localhost:8080}
+      BFF_PUBLIC_URL: ${BFF_PUBLIC_URL:-http://localhost:8080}
+      SESSION_SECRET: ${SESSION_SECRET:-dev-local-session-secret-change-in-production-32chars}
+      MOCK_MODE: ${MOCK_MODE:-false}
+      GITHUB_OAUTH_CLIENT_ID: ${GITHUB_OAUTH_CLIENT_ID:-}
+      GITHUB_OAUTH_CLIENT_SECRET: ${GITHUB_OAUTH_CLIENT_SECRET:-}
+      GITHUB_OAUTH_CALLBACK_URL: ${GITHUB_OAUTH_CALLBACK_URL:-http://localhost:8080/api/v1/auth/github/callback}
+      CORE_SERVICE_URL: ${DOCKER_CORE_SERVICE_URL:-http://host.docker.internal:3000}
+      CORE_SERVICE_TOKEN: ${CORE_SERVICE_TOKEN:-swarmdev_bff_internal_token_secret}
+      MONITORING_SERVICE_URL: ${DOCKER_MONITORING_SERVICE_URL:-http://host.docker.internal:3003}
+      MONITORING_SERVICE_TOKEN: ${MONITORING_SERVICE_TOKEN:-swarmdev_bff_internal_token_secret}
+      GITHUB_APP_INSTALL_URL: ${GITHUB_APP_INSTALL_URL:-https://github.com/apps/swarm-dev-local-test1/installations/new}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    container_name: swarmdev-web
+    ports:
+      - "8080:80"
+    depends_on:
+      - bff
+    restart: unless-stopped

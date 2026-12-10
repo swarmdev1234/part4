@@ -1,0 +1,25 @@
+{
+  "name": "@swarmdev/app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Part 4 of SwarmDev - Backend for Frontend (BFF) and React Web Application",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run build --workspace=@swarmdev/contracts && node scripts/dev.mjs",
+    "dev:bff": "npm run dev --workspace=@swarmdev/bff",
+    "dev:web": "npm run dev --workspace=@swarmdev/web",
+    "build": "npm run build --workspace=@swarmdev/contracts && npm run build --workspace=@swarmdev/bff && npm run build --workspace=@swarmdev/web",
+    "typecheck": "npm run build --workspace=@swarmdev/contracts && npm run typecheck --workspace=@swarmdev/bff && npm run typecheck --workspace=@swarmdev/web",
+    "test": "npm run build --workspace=@swarmdev/contracts && npm run test --workspace=@swarmdev/bff && npm run test --workspace=@swarmdev/web",
+    "test:bff": "npm run build --workspace=@swarmdev/contracts && npm run test --workspace=@swarmdev/bff",
+    "test:web": "npm run build --workspace=@swarmdev/contracts && npm run test --workspace=@swarmdev/web"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "author": "SwarmDev Team",
+  "license": "Apache-2.0"
+}
